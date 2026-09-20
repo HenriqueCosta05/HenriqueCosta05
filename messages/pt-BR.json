@@ -20,9 +20,9 @@
     "image": "/profile_image.jpg",
     "resumeUrl": "/CV - Henrique Costa.pdf",
     "headerHighlight": "Desenvolvedor",
-    "header": "Front-End",
+    "header": "Front-End & Mobile",
     "contactHref": "/contact",
-    "description": "Sou um Desenvolvedor Front-End com sólida experiência em React.js, Next.js, TypeScript, JavaScript e Node.js, construindo aplicações web modernas, escaláveis e de alto desempenho. Meu foco inclui arquitetura front-end, componentização, UI/UX, acessibilidade (A11y) e melhoria contínua da experiência do usuário em plataformas corporativas e produtos digitais.",
+    "description": "Sou um Desenvolvedor Front-End & Mobile com sólida experiência em JavaScript, React.js, React Native, Next.js, TypeScript e Node.js, construindo aplicações web modernas, escaláveis e de alto desempenho.",
     "cta": "Entre em contato!",
     "downloadResume": "Baixe meu CV"
   },

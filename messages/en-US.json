@@ -17,10 +17,10 @@
     }
   },
   "hero": {
-    "description": "I am a Front-End Developer with solid experience in React.js, Next.js, TypeScript, JavaScript, and Node.js, building modern, scalable, and high-performance web applications. My focus includes front-end architecture, componentization, UI/UX, accessibility (A11y), and continuous improvement of user experience in corporate platforms and digital products.",
+    "description": "I am a Front-End & Mobile Developer with solid experience in JavaScript, React.js, React Native, Next.js, TypeScript, and Node.js, building modern, scalable, and high-performance web applications.",
     "image": "/profile_image.jpg",
     "resumeUrl": "/CV - Henrique Costa.pdf",
-    "headerHighlight": "Front-End",
+    "headerHighlight": "Front-End & Mobile",
     "header": "Developer",
     "cta": "Contact me!",
     "contactHref": "/contact",
