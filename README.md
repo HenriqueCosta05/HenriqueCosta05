@@ -1,5 +1,5 @@
 <h1 align="center">Hi 👋, I'm Henrique Costa</h1>
-<h3 align="center">Software Engineer</h3>
+<h3 align="center">Front-End & Mobile Software Engineer</h3>
 
 <p align="left">
   Software Engineer who thinks in systems before reaching for a framework. I'm most interested in the decisions behind the code.
@@ -17,30 +17,43 @@
   </a>
 </p>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=henriquecosta05&style=for-the-badge&color=blueviolet&label=Profile+Views" alt="Profile views" />
-</p>
-
-
-### 🚀 Toolbox
-
-**Front-End & Mobile**
-* ![Front-End](https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,angular,redux,tailwind,sass,styledcomponents,materialui,vite,vitest,tauri&theme=dark)
-
-**Back-End & Database**
-* ![Back-End](https://skillicons.dev/icons?i=nodejs,nestjs,express,prisma,postgres,mongodb,mysql&theme=dark)
 
 ---
 
-### 📊 GitHub Stats
+### Tech Stack
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=HenriqueCosta05&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub stats" height="165" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=HenriqueCosta05&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" height="165" />
+**Web**
+
+<p align="left">
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Material_UI-007FFF?style=for-the-badge&logo=mui&logoColor=white" alt="Material UI" />
+  <img src="https://img.shields.io/badge/Styled_Components-DB7093?style=for-the-badge&logo=styledcomponents&logoColor=white" alt="Styled Components" />
+  <img src="https://img.shields.io/badge/Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Motion" />
 </p>
 
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=HenriqueCosta05&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+**Mobile**
+
+<p align="left">
+  <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native" />
+  <img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo" />
+  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Kotlin_Multiplatform-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin Multiplatform" />
+  <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+</p>
+
+**Server**
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/Spring-6DB33F?style=for-the-badge&logo=spring&logoColor=white" alt="Spring" />
+  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
 </p>
 
 ---
@@ -48,7 +61,10 @@
 ### ⚡ Recent Projects
 | Project | Description
 | :--- | :---
-| **System Design** | A set of System Design learning material written in Portuguese for Brazilian Software Engineering Comunity
+| **Chaos API** | GoLang CLI that inject controlled failures (delay, random errors, timeouts, etc.) to validate APIs resilience before deploying to production
+| **Replay Engine** | Blackbox Playwright-powered CLI for recording user journeys on any website, saving them as reusable templates, grouping them into playbooks, and running them under different locally-registered user profiles
+| **React Debug Machine** | Unified runtime debugger for React: DOM events, states, logs, network e types in a panel.
+
 
 ---
 
