@@ -15,8 +15,10 @@ export const portableTextToBulletPoints = (portableText: any[]): string[] => {
         .filter(Boolean);
 };
 
+// Sanity date fields are date-only strings (YYYY-MM-DD). Parse and format them in UTC,
+// otherwise the month moves back by one in time zones west of UTC (for example 2024-01-01 in Brazil).
 export const dateStringToLocaleDate = (dateString: string, locale: string): string => {
-    const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long' };
+    const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', timeZone: 'UTC' };
 
     if (!dateString) return '';
 
