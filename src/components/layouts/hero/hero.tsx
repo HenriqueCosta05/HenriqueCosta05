@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/base";
 import {
     StyledActionContainer,
     StyledArrowIcon,
@@ -15,6 +16,7 @@ import {
 
 const Hero = () => {
     const t = useTranslations("hero");
+    const linkedinUrl = useTranslations("footer")("links.linkedin");
     return (
         <StyledHeroSection>
             <StyledHeroContent
@@ -32,6 +34,7 @@ const Hero = () => {
                 </StyledHeroDescription>
 
                 <StyledActionContainer>
+                    <Button href={linkedinUrl} txt={t("cta")} external />
                     <StyledDownloadLink
                         href={t("resumeUrl")}
                         target="_blank"
@@ -58,7 +61,7 @@ const Hero = () => {
                 animate={{ scale: 1, visibility: "visible" }}
                 transition={{ duration: 0.5 }}
                 src={t("image")}
-                alt="profile image"
+                alt={t("imageAlt")}
             />
         </StyledHeroSection>
     );

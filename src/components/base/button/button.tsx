@@ -1,12 +1,13 @@
 "use client";
 
 import { CustomBtnProps } from "./button.interface";
-import { StyledLink, ButtonContainer, StyledMotionButton } from "./button.styles";
+import { StyledLink, ButtonContainer, ButtonSizer, StyledMotionButton } from "./button.styles";
 
-export default function Button ({ className, txt, href }: CustomBtnProps) {
+export default function Button ({ className, txt, href, external }: CustomBtnProps) {
     return (
-        <StyledLink href={href}>
+        <StyledLink href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
             <ButtonContainer>
+                <ButtonSizer aria-hidden="true">{txt}</ButtonSizer>
                 <StyledMotionButton
                     initial={{ right: "8px", bottom: "8px" }}
                     whileHover={{ right: 0, bottom: 0 }}

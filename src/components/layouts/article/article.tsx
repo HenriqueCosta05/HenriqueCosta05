@@ -68,7 +68,7 @@ const Article = ({ articleSlug }: { articleSlug: string }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
         >
-            <Button href="/" txt={t('shared.back')}></Button>
+            <Button href="/#articles" txt={t('shared.back')} />
 
             <S.StyledArticleHeader>
                 <S.StyledArticleTitle
@@ -79,17 +79,9 @@ const Article = ({ articleSlug }: { articleSlug: string }) => {
                     {article.title[localeKey]}
                 </S.StyledArticleTitle>
 
-                {(article.publishedAt || article.excerpt?.[localeKey]) && (
+                {article.publishedAt && (
                     <S.StyledArticleMeta>
-                        {article.publishedAt && (
-                            <span>{formatDate(article.publishedAt)}</span>
-                        )}
-                        {article.publishedAt && article.excerpt?.[localeKey] && (
-                            <span>•</span>
-                        )}
-                        {article.excerpt?.[localeKey] && (
-                            <PortableText value={article.excerpt[localeKey]} />
-                        )}
+                        <span>{formatDate(article.publishedAt)}</span>
                     </S.StyledArticleMeta>
                 )}
 

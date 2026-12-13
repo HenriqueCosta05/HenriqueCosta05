@@ -1,4 +1,4 @@
-import styled from "@emotion/styled";
+import styled from "styled-components";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
@@ -25,19 +25,26 @@ export const StyledNavContent = styled.div`
     padding-bottom: 12px;
 `;
 
-export const StyledMenuIcon = styled.svg`
-    width: 24px;
-    height: 24px;
+export const StyledMenuButton = styled.button`
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
     cursor: pointer;
-
-    @media (min-width: 768px) {
-        width: 32px;
-        height: 32px;
-    }
 
     @media (min-width: 1024px) {
         display: none;
     }
+`;
+
+export const StyledMenuIcon = styled.svg`
+    width: 28px;
+    height: 28px;
 `;
 
 export const StyledDesktopMenu = styled.div`
@@ -54,14 +61,14 @@ export const StyledDesktopMenu = styled.div`
     }
 `;
 
-export const StyledNavLink = styled(Link, {
-    shouldForwardProp: (prop) => prop !== '$isActive'
-}) <{ $isActive?: boolean }>`
-    margin: 20px 0;
+export const StyledNavLink = styled(Link)`
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 8px 0;
     transition: opacity 0.075s;
     text-decoration: none;
     color: inherit;
-    opacity: ${props => props.$isActive ? 0.5 : 1};
 
     &:hover {
         opacity: 0.5;
@@ -76,7 +83,7 @@ export const StyledArrowIcon = styled.svg`
 export const StyledMobileMenu = styled(motion.div)`
     position: absolute;
     left: 0;
-    top: 56px;
+    top: 64px;
     width: 100%;
     overflow: hidden;
     background-color: white;
@@ -96,14 +103,14 @@ export const StyledMobileMenuContent = styled.div`
     font-weight: 500;
 `;
 
-export const StyledMobileNavLink = styled(Link, {
-    shouldForwardProp: (prop) => prop !== '$isActive'
-}) <{ $isActive?: boolean }>`
-    margin: 20px 0;
+export const StyledMobileNavLink = styled(Link)`
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 8px 0;
     transition: opacity 0.075s;
     text-decoration: none;
     color: inherit;
-    opacity: ${props => props.$isActive ? 0.5 : 1};
 
     &:hover {
         opacity: 0.5;

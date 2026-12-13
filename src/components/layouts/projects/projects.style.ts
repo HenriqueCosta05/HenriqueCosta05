@@ -5,7 +5,7 @@ import styled from "styled-components";
 export const StyledProjectSection = styled(motion.section)`
     padding: 80px 20px;
     background: var(--background, #fff);
-    max-width: 1600px;
+    max-width: 1200px;
     margin: 20px auto;
     text-align: center;
 
@@ -22,11 +22,7 @@ export const StyledProjectTitle = styled(motion.h2)`
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 20px;
-    background: linear-gradient(to right, #1e40af, #1e3a8a, #000000);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: #1e3a8a;
     text-align: center;
 
     @media (min-width: 768px) {
@@ -39,10 +35,9 @@ export const StyledProjectTitle = styled(motion.h2)`
 export const StyledProjectGrid = styled(motion.div)`
     display: grid;
     margin-top: 48px;
-    max-width: 1400px;
     margin-left: auto;
     margin-right: auto;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
     gap: 32px;
 
     @media (max-width: 768px) {
@@ -55,24 +50,15 @@ export const StyledProjectGrid = styled(motion.div)`
     @media (min-width: 1200px) {
         gap: 40px;
         margin-top: 56px;
-        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
     }
 `;
 
 export const StyledProjectCard = styled(motion.div)`
     width: 100%;
-    will-change: transform;
-    transform-style: preserve-3d;
-    backface-visibility: hidden;
 
-    &:nth-child(even) {
-        transform: translateY(20px);
-    }
-
-    @media (max-width: 768px) {
-        &:nth-child(even) {
-            transform: translateY(0);
-        }
+    & > section {
+        height: 100%;
     }
 `;
 
@@ -80,7 +66,7 @@ export const StyledProjectDescription = styled(motion.p)`
     font-size: 1.125rem;
     color: #666;
     margin-bottom: 40px;
-    max-width: 800px;
+    max-width: 62ch;
     margin-left: auto;
     margin-right: auto;
     line-height: 1.6;
@@ -119,26 +105,26 @@ export const StyledTabsContainer = styled(Tabs)`
 
 export const StyledTab = styled(Tab)`
     text-transform: none !important;
+    font-family: inherit !important;
     font-weight: 500 !important;
     font-size: 16px !important;
-    color: #666 !important;
+    color: #595959 !important;
     min-width: 100px !important;
     transition: all 0.3s ease !important;
     padding: 12px 20px !important;
 
     &.Mui-selected {
         font-weight: 700 !important;
-        background: linear-gradient(to right, #1e40af, #1e3a8a, #000000) !important;
-        -webkit-background-clip: text !important;
-        -webkit-text-fill-color: transparent !important;
-        background-clip: text !important;
+        color: #1e3a8a !important;
     }
 
     &:hover {
-        background: linear-gradient(to right, #1e40af, #1e3a8a, #000000) !important;
-        -webkit-background-clip: text !important;
-        -webkit-text-fill-color: transparent !important;
-        background-clip: text !important;
+        color: #1e3a8a !important;
+    }
+
+    &.Mui-focusVisible {
+        outline: 3px solid #1e40af;
+        outline-offset: -3px;
     }
 
     @media (max-width: 768px) {
@@ -193,5 +179,25 @@ export const StyledEmptyStateText = styled.p`
 
     @media (max-width: 768px) {
         font-size: 0.9rem;
+    }
+`;
+
+export const StyledShowAllButton = styled.button`
+    margin-top: 48px;
+    padding: 14px 28px;
+    min-height: 48px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e3a8a;
+    background: transparent;
+    border: 2px solid #1e40af;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover {
+        background: #1e40af;
+        color: #fff;
     }
 `;

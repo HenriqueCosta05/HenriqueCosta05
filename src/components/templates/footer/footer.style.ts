@@ -1,4 +1,4 @@
-import styled from "@emotion/styled";
+import styled from "styled-components";
 import Link from "next/link";
 
 export const StyledFooter = styled.footer`
@@ -41,11 +41,7 @@ export const StyledFooterTitle = styled.h3`
     font-weight: 600;
     color: #333;
     margin: 0;
-    background: linear-gradient(to right, #1e40af, #1e3a8a, #000000);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: #1e3a8a;
 `;
 
 export const StyledFooterNav = styled.nav`
@@ -60,9 +56,12 @@ export const StyledFooterNav = styled.nav`
 `;
 
 export const StyledFooterLink = styled(Link)`
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     transition: opacity 0.075s;
     text-decoration: none;
-    color: #666;
+    color: #595959;
     font-size: 0.95rem;
 
     &:hover {
@@ -81,8 +80,8 @@ export const StyledSocialLink = styled(Link)`
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: rgba(30, 64, 175, 0.1);
     color: #1e40af;
@@ -90,9 +89,8 @@ export const StyledSocialLink = styled(Link)`
     transition: all 0.3s ease;
 
     &:hover {
-        background: linear-gradient(to right, #1e40af, #1e3a8a, #000000);
+        background: #1e3a8a;
         color: white;
-        transform: translateY(-2px);
     }
 `;
 
@@ -115,7 +113,7 @@ export const StyledFooterBottom = styled.div`
 
 export const StyledCopyright = styled.p`
     font-size: 0.875rem;
-    color: #666;
+    color: #595959;
     margin: 0;
 `;
 

@@ -28,7 +28,7 @@ const Experience = () => {
                 {experiencesData.map((experience) => {
                     const localeKey = getLocaleKey(currentLocale);
                     
-                    const position = experience.position?.[localeKey] || 'Position not available';
+                    const position = experience.position?.[localeKey] || '';
                     const description = experience.description?.[localeKey] || [];
                     const technologies = experience.technologies?.[localeKey] || [];
                                         
@@ -36,13 +36,13 @@ const Experience = () => {
                         <Card
                            key={experience._id}
                            title={position}
-                           subtitle={experience.employmentType?.[localeKey] || 'Employment Type not available'}
+                           subtitle={experience.employmentType?.[localeKey]}
                            endSubtitle={`${dateStringToLocaleDate(experience.startDate ?? '', currentLocale)} - ${dateStringToLocaleDate(experience.endDate ?? '', currentLocale) || t("shared.current")}`}
                            bulletPoints={portableTextToBulletPoints(description)}
                            flags={technologies.map((tech: string) => ({ name: tech }))}
                            cta={{
-                            title: experience.cta?.text[localeKey] || 'Learn More',
-                            to: experience.cta?.linkUrl || '#',
+                            title: experience.cta?.text?.[localeKey] || '',
+                            to: experience.cta?.linkUrl || '',
                            }}
                             
                         />

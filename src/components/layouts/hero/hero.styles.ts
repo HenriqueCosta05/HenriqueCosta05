@@ -1,12 +1,17 @@
-import styled from "@emotion/styled";
+import styled from "styled-components";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
 export const StyledHeroSection = styled.section`
-    margin: 80px auto;
+    margin: 64px auto 40px;
     align-items: center;
     gap: 64px;
-    max-width: 80%;
+    max-width: 1200px;
+    padding: 0 20px;
+    @media (min-width: 1024px) {
+        padding: 0 80px;
+    }
+
     @media (min-width: 1280px) {
         display: flex;
     }
@@ -18,9 +23,14 @@ export const StyledHeroContent = styled(motion.div)`
 
 export const StyledHeroTitle = styled.h1`
     margin-bottom: 16px;
-    font-size: 40px;
+    font-size: 34px;
     font-weight: 700;
     line-height: 110%;
+    text-wrap: balance;
+
+    @media (min-width: 480px) {
+        font-size: 40px;
+    }
 
     @media (min-width: 768px) {
         font-size: 68px;
@@ -42,7 +52,8 @@ export const StyledGradientText = styled.span`
 export const StyledHeroDescription = styled.p`
     margin-bottom: 64px;
     font-size: 19px;
-    color: #666;
+    color: #595959;
+    max-width: 62ch;
 
     @media (min-width: 1024px) {
         font-size: 22px;
@@ -53,36 +64,15 @@ export const StyledActionContainer = styled.div`
     margin-bottom: 64px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    align-items: flex-start;
+    gap: 24px;
 
     @media (min-width: 768px) {
         flex-direction: row;
-    }
-
-    @media (min-width: 1280px) {
         align-items: center;
+        gap: 32px;
     }
 `;
-
-export const StyledCustomButton = styled(Link)`
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 24px;
-    width: 180px;
-    background: linear-gradient(to right, #1e40af, #1e3a8a, #000000);
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: 600;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-    &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    }
-`;
-
 
 export const StyledDownloadLink = styled(Link)`
     display: flex;
@@ -93,6 +83,7 @@ export const StyledDownloadLink = styled(Link)`
     color: inherit;
     text-decoration: none;
     cursor: pointer;
+    min-height: 44px;
     transition: opacity 0.2s ease;
 
     &:hover {

@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import MotionProvider from "./motion-provider";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
     variable: "--font-plus-jakarta-sans",
@@ -72,7 +73,7 @@ export default async function Layout({
             </head>
             <body className={`${plusJakartaSans.variable}`}>
                 <NextIntlClientProvider>
-                    {children}
+                    <MotionProvider>{children}</MotionProvider>
                 </NextIntlClientProvider>
             </body>
         </html>

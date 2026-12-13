@@ -13,8 +13,11 @@
       "experience": "Experience",
       "projects": "Projects",
       "articles": "Articles",
-      "contact": "Contact me!"
-    }
+      "contact": "Get in touch"
+    },
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "hero": {
     "description": "I am a Front-End & Mobile Developer with solid experience in JavaScript, React.js, React Native, Next.js, TypeScript, and Node.js, building modern, scalable, and high-performance web applications.",
@@ -22,9 +25,10 @@
     "resumeUrl": "/CV - Henrique Costa.pdf",
     "headerHighlight": "Front-End & Mobile",
     "header": "Developer",
-    "cta": "Contact me!",
+    "cta": "Get in touch",
     "contactHref": "/contact",
-    "downloadResume": "Download CV"
+    "downloadResume": "Download CV",
+    "imageAlt": "Photo of Henrique Costa"
   },
   "experience": {
     "title": "Experience",
@@ -89,14 +93,17 @@
     },
     "shared": {
       "cta": {
-        "text": "Learn more",
+        "text": "View project",
         "href": "/project/{slug}"
       }
-    }
+    },
+    "showAll": "View all {count} projects",
+    "back": "Back to projects"
   },
   "articles": {
     "title": "Articles",
-    "description": "These are some of my articles that I've written during my journey as a developer."
+    "description": "These are some of my articles that I've written during my journey as a developer.",
+    "back": "Back to articles"
   },
   "footer": {
     "logo": "Henrique Costa",

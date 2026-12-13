@@ -10,11 +10,7 @@ export const LanguagesTitle = styled.h2`
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 40px;
-    background: linear-gradient(to right, #1e40af, #1e3a8a, #000000);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: #1e3a8a;
     text-align: center;
 
     @media (min-width: 768px) {
@@ -40,10 +36,11 @@ export const LanguagesGrid = styled.div`
 
 export const LanguagesDescription = styled.p`
     font-size: 1.125rem;
-    color: #666;
+    color: #595959;
     margin-bottom: 40px;
-    max-width: 800px;
+    max-width: 62ch;
     margin: 0 auto;
+    text-align: center;
 
     @media (min-width: 600px) {
         font-size: 1.25rem;

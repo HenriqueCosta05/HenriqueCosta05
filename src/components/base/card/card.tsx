@@ -8,16 +8,18 @@ export default function Card(Props: CardProps) {
         <S.StyledCardWrapper $orientation={orientation}>
             {image && (
                 <S.StyledCardImage>
-                    <img src={image?.src} alt={image?.alt} />
+                    <img src={image?.src} alt={image?.alt ?? ""} loading="lazy" />
                 </S.StyledCardImage>
             )}
             <S.StyledCardContent>
                 <S.StyledCardTitle>{title}</S.StyledCardTitle>
-                <S.StyledCardSubtitleWrapper>
-                    <S.StyledCardSubtitle>{subtitle}</S.StyledCardSubtitle>
-                    <S.StyledCardSubtitle>{endSubtitle}</S.StyledCardSubtitle>
-                </S.StyledCardSubtitleWrapper>
-                <S.StyledCardDescription>{description}</S.StyledCardDescription>
+                {(subtitle || endSubtitle) && (
+                    <S.StyledCardSubtitleWrapper>
+                        {subtitle && <S.StyledCardSubtitle>{subtitle}</S.StyledCardSubtitle>}
+                        {endSubtitle && <S.StyledCardSubtitle>{endSubtitle}</S.StyledCardSubtitle>}
+                    </S.StyledCardSubtitleWrapper>
+                )}
+                {description && <S.StyledCardDescription>{description}</S.StyledCardDescription>}
                 {bulletPoints && bulletPoints.length > 0 && (
                     <S.StyledCardBulletPoints>
                         {bulletPoints.map((point, index) => (
@@ -25,19 +27,18 @@ export default function Card(Props: CardProps) {
                         ))}
                     </S.StyledCardBulletPoints>
                 )}
-                {flags && typeof flags === "object" && (
+                {flags && Object.keys(flags).length > 0 && (
                     <S.StyledCardFlags>
                         {Object.values(flags).map((flag, index) => (
-                            <S.StyledCardFlag $hovered={flag.hovered} key={index}>{flag.name}</S.StyledCardFlag>
+                            <S.StyledCardFlag key={index}>{flag.name}</S.StyledCardFlag>
                         ))}
                     </S.StyledCardFlags>
                 )}
-                <S.StyledCardRow>
-                <Button
-                    href={cta?.to || "/"}
-                    txt={cta?.title || ""}
-                    />
-                </S.StyledCardRow>
+                {cta?.to && cta.to !== "#" && cta.title && (
+                    <S.StyledCardRow>
+                        <Button href={cta.to} txt={cta.title} />
+                    </S.StyledCardRow>
+                )}
             </S.StyledCardContent>
         </S.StyledCardWrapper>
     );

@@ -19,7 +19,6 @@ const DetailedProject = ({ projectSlug }: DetailedProjectProps) => {
     useEffect(() => {
         const fetchProject = async () => {
             const project = await getProjectBySlug(projectSlug);
-            console.log("Fetched project:", project);
             setDetailedProject(project);
         };
 
@@ -32,6 +31,7 @@ const DetailedProject = ({ projectSlug }: DetailedProjectProps) => {
     return (
         <>
             <Navbar />
+            <S.StyledBackLink href="/#projects">{t('back')}</S.StyledBackLink>
             <S.StyledDetailedProjectWrapper
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -55,9 +55,12 @@ const DetailedProject = ({ projectSlug }: DetailedProjectProps) => {
                 >
                     {detailedProject?.shortDescription[localeKey]}
                 </S.StyledDetailedProjectDescription>
-                <S.StyledDetailedProjectImage
-                    src={detailedProject?.projectImage?.asset.url}
-                />
+                {detailedProject?.projectImage?.asset?.url && (
+                    <S.StyledDetailedProjectImage
+                        src={detailedProject.projectImage.asset.url}
+                        alt={detailedProject.projectName[localeKey]}
+                    />
+                )}
                 {detailedProject?.gallery && detailedProject.gallery.length > 0 && (
                         <S.StyledImageGrid
                             initial={{ opacity: 0 }}
@@ -69,7 +72,7 @@ const DetailedProject = ({ projectSlug }: DetailedProjectProps) => {
                                 <S.StyledGridImage
                                     key={index}
                                     src={image.asset.url}
-                                    alt={`Project image ${index + 1}`}
+                                    alt={`${detailedProject.projectName[localeKey]} ${index + 1}`}
                                     initial={{ opacity: 0, scale: 0.9 }}
                                     whileInView={{ opacity: 1, scale: 1 }}
                                     viewport={{ once: true }}
@@ -198,6 +201,7 @@ const DetailedProject = ({ projectSlug }: DetailedProjectProps) => {
                     ))}
                 </S.StyledChallengeList>
 
+                {detailedProject?.viewCode?.href && detailedProject.viewCode.text?.[localeKey] && (
                 <S.StyledDetailedProjectButtonWrapper
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -205,10 +209,11 @@ const DetailedProject = ({ projectSlug }: DetailedProjectProps) => {
                     transition={{ duration: 0.6, ease: "easeOut", delay: 1.4 }}
                 >
                     <Button
-                        txt={detailedProject?.viewCode?.text?.[localeKey] || ""}
-                        href={detailedProject?.viewCode?.href || ""}
+                        txt={detailedProject.viewCode.text[localeKey]}
+                        href={detailedProject.viewCode.href}
                     />
                 </S.StyledDetailedProjectButtonWrapper>
+                )}
             </S.StyledDetailedProjectWrapper>
             <Footer />
         </>

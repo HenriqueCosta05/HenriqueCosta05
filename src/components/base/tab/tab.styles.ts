@@ -3,27 +3,25 @@ import styled from "styled-components";
 
 export const StyledTab = styled(Tab)`
     text-transform: none !important;
+    font-family: inherit !important;
     font-weight: 500 !important;
     font-size: 16px !important;
-    color: #666 !important;
+    color: #595959 !important;
     min-width: 120px !important;
     transition: all 0.3s ease !important;
 
     &.Mui-selected {
         font-weight: 700 !important;
-        background: linear-gradient(to right, #1e40af, #1e3a8a, #000000) !important;
-        -webkit-background-clip: text !important;
-        -webkit-text-fill-color: transparent !important;
-        background-clip: text !important;
-        border-bottom: 2px solid transparent !important;
-        border-image: linear-gradient(to right, #1e40af, #1e3a8a, #000000) 1 !important;
+        color: #1e3a8a !important;
     }
 
     &:hover {
-        background: linear-gradient(to right, #1e40af, #1e3a8a, #000000) !important;
-        -webkit-background-clip: text !important;
-        -webkit-text-fill-color: transparent !important;
-        background-clip: text !important;
+        color: #1e3a8a !important;
+    }
+
+    &.Mui-focusVisible {
+        outline: 3px solid #1e40af;
+        outline-offset: -3px;
     }
 `;
 

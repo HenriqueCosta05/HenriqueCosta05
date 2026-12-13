@@ -28,7 +28,7 @@ const Education = () => {
                 {educationsData.map((education) => {
                     const localeKey = getLocaleKey(currentLocale);
 
-                    const degree = education.degree?.[localeKey] || 'Degree not available';
+                    const degree = education.degree?.[localeKey] || '';
                     const fieldOfStudy = education.fieldOfStudy?.[localeKey] || '';
                     const description = education.description?.[localeKey] || [];
                     const honors = education.honors?.[localeKey] || [];
@@ -36,13 +36,13 @@ const Education = () => {
                     return (
                         <Card
                            key={education._id}
-                           title={education.institution?.[localeKey] || 'Institution not available'}
-                           subtitle={degree + (fieldOfStudy ? ` — ${fieldOfStudy}` : '')}
+                           title={education.institution?.[localeKey] || ''}
+                           subtitle={[degree, fieldOfStudy].filter(Boolean).join(', ')}
                            endSubtitle={`${dateStringToLocaleDate(education.startDate ?? '', currentLocale)} - ${dateStringToLocaleDate(education.endDate ?? '', currentLocale) || t("shared.current")}`}
                            bulletPoints={portableTextToBulletPoints(description)}
                            cta={{
-                            title: education.cta?.text[localeKey] || 'Learn More',
-                            to: education.cta?.linkUrl || '#',
+                            title: education.cta?.text?.[localeKey] || '',
+                            to: education.cta?.linkUrl || '',
                            }}
                         />
                     );
