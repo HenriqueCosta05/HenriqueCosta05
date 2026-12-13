@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "seed:projects": "node --env-file=.env.local scripts/seed-projects.mjs",
-    "seed:projects:apply": "node --env-file=.env.local scripts/seed-projects.mjs --apply"
+    "seed:projects": "node scripts/seed-projects.mjs",
+    "seed:projects:apply": "node scripts/seed-projects.mjs --apply"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

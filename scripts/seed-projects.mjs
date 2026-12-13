@@ -2,7 +2,8 @@
 // Creates the missing project documents in Sanity.
 //
 // Usage:
-//   node --env-file=.env.local scripts/seed-projects.mjs            # dry run, writes nothing
+//   node scripts/seed-projects.mjs                                  # dry run, writes nothing
+//   (locally, add --env-file=.env.local before the script path to load a file)
 //   node --env-file=.env.local scripts/seed-projects.mjs --apply    # writes the missing projects
 //   node scripts/seed-projects.mjs --offline                        # validates the data, no network
 //
