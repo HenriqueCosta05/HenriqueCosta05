@@ -44,6 +44,17 @@ export default defineType({
       ],
     }),
     defineField({
+      name: 'highlights',
+      title: 'Highlights (bullet points)',
+      type: 'object',
+      description: 'Short bullet points shown on the project card. Keep 2 to 4 items per language.',
+      fields: [
+        { name: 'en', title: 'English', type: 'array', of: [{ type: 'string' }], validation: (Rule: any) => Rule.max(4) },
+        { name: 'es', title: 'Spanish', type: 'array', of: [{ type: 'string' }], validation: (Rule: any) => Rule.max(4) },
+        { name: 'pt', title: 'Portuguese', type: 'array', of: [{ type: 'string' }], validation: (Rule: any) => Rule.max(4) },
+      ],
+    }),
+    defineField({
       name: 'skills',
       title: 'Skills/Technologies',
       type: 'array',
@@ -187,6 +198,7 @@ export default defineType({
           { title: 'Web Application', value: 'web-app' },
           { title: 'Desktop Application', value: 'desktop' },
           { title: 'API', value: 'api' },
+          { title: 'Command-line Tool', value: 'cli' },
         ],
       },
     }),

@@ -36,6 +36,7 @@ const Projects = () => {
         { label: t('tabs.mobile'), value: 'mobile' },
         { label: t('tabs.desktop'), value: 'desktop' },
         { label: t('tabs.api'), value: 'api' },
+        { label: t('tabs.cli'), value: 'cli' },
     ];
 
     return (
@@ -124,6 +125,7 @@ const Projects = () => {
                                 image={project.projectImage ? { src: project.projectImage.asset.url, alt: String(project.projectName) } : undefined}
                                 title={project.projectName[localeKey]}
                                 description={project.shortDescription[localeKey]}
+                                bulletPoints={project.highlights?.[localeKey]}
                                 flags={project.skills}
                                 cta={{
                                     title: t(`shared.cta.text`),

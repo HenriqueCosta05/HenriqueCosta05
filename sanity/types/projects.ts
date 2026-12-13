@@ -31,14 +31,15 @@ export type Project = {
   projectImage?: SanityImage
   gallery?: SanityImage[]
   shortDescription: MultilingualText
+  highlights?: MultilingualArrayString
   skills: Skill[]
   cta?: CallToAction
   viewCode?: ViewCode
-  functionalities: Section
-  challenges: Section
-  projectType: 'website' | 'mobile' | 'web-app' | 'desktop' | 'api'
-  status: 'completed' | 'ongoing'
-  startDate: string
+  functionalities?: Section
+  challenges?: Section
+  projectType: 'website' | 'mobile' | 'web-app' | 'desktop' | 'api' | 'cli'
+  status?: 'completed' | 'ongoing'
+  startDate?: string
   endDate?: string
   featured?: boolean
   displayOrder?: number

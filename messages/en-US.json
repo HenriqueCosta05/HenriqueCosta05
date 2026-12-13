@@ -76,7 +76,8 @@
       "webApp": "Web App",
       "mobile": "Mobile",
       "desktop": "Desktop",
-      "api": "API"
+      "api": "API",
+      "cli": "CLI"
     },
     "empty": {
       "title": "No projects found",

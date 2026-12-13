@@ -39,6 +39,7 @@ export const getProjects = async (locale?: string): Promise<Project[]> => {
             }
           },
           skills,
+          highlights,
           cta,
           viewCode,
           functionalities,
@@ -86,6 +87,7 @@ export const getProjectBySlug = async (slug: string): Promise<Project | null> =>
                 }
               },
               skills,
+              highlights,
               cta,
               viewCode,
               functionalities,
@@ -306,6 +308,7 @@ export const getFeaturedProjects = async (): Promise<Project[]> => {
                 }
               },
               skills,
+              highlights,
               cta,
               viewCode,
               projectType,
@@ -385,6 +388,7 @@ export const getProjectsByType = async (projectType: string): Promise<Project[]>
                 }
               },
               skills,
+              highlights,
               cta,
               viewCode,
               projectType,
@@ -512,6 +516,7 @@ export const getProjectsPaginated = async (
                     }
                   },
                   skills,
+                  highlights,
                   cta,
                   viewCode,
                   projectType,

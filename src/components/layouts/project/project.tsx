@@ -121,7 +121,7 @@ const DetailedProject = ({ projectSlug }: DetailedProjectProps) => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.6 }}
                 >
-                    {detailedProject?.functionalities.title[localeKey]}
+                    {detailedProject?.functionalities?.title?.[localeKey]}
                 </S.StyledDetailedProjectSubtitle>
 
                 <S.StyledDetailedProjectDescription
@@ -130,7 +130,7 @@ const DetailedProject = ({ projectSlug }: DetailedProjectProps) => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.7 }}
                 >
-                    {detailedProject?.functionalities.description[localeKey]}
+                    {detailedProject?.functionalities?.description?.[localeKey]}
                 </S.StyledDetailedProjectDescription>
 
                 <S.StyledFeatureList
@@ -139,7 +139,7 @@ const DetailedProject = ({ projectSlug }: DetailedProjectProps) => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.8 }}
                 >
-                    {Object.values(detailedProject?.functionalities.list?.[localeKey] || {}).map((functionality, index) => (
+                    {Object.values(detailedProject?.functionalities?.list?.[localeKey] || {}).map((functionality, index) => (
                         <S.StyledFeatureItem
                             key={index}
                             initial={{ opacity: 0, x: -20 }}
@@ -163,7 +163,7 @@ const DetailedProject = ({ projectSlug }: DetailedProjectProps) => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, ease: "easeOut", delay: 1.0 }}
                 >
-                    {detailedProject?.challenges.title[localeKey]}
+                    {detailedProject?.challenges?.title?.[localeKey]}
                 </S.StyledDetailedProjectSubtitle>
 
                 <S.StyledDetailedProjectDescription
@@ -172,7 +172,7 @@ const DetailedProject = ({ projectSlug }: DetailedProjectProps) => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, ease: "easeOut", delay: 1.1 }}
                 >
-                    {detailedProject?.challenges.description[localeKey]}
+                    {detailedProject?.challenges?.description?.[localeKey]}
                 </S.StyledDetailedProjectDescription>
                 <S.StyledChallengeList
                     initial={{ opacity: 0, y: 20 }}
@@ -180,7 +180,7 @@ const DetailedProject = ({ projectSlug }: DetailedProjectProps) => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, ease: "easeOut", delay: 1.2 }}
                 >
-                    {Object.values(detailedProject?.challenges.list?.[localeKey] || {}).map((challenge, index) => (
+                    {Object.values(detailedProject?.challenges?.list?.[localeKey] || {}).map((challenge, index) => (
                         <S.StyledChallengeItem
                             key={index}
                             initial={{ opacity: 0, x: -20 }}

@@ -76,7 +76,8 @@
       "webApp": "Aplicación Web",
       "mobile": "Móvil",
       "desktop": "Escritorio",
-      "api": "API"
+      "api": "API",
+      "cli": "CLI"
     },
     "empty": {
       "title": "No se encontraron proyectos",
