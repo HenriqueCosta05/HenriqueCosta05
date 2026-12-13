@@ -1,4 +1,4 @@
-<h1 align="center">Hi 👋, I'm Henrique Costa</h1>
+<h1 align="center">Hi, I'm Henrique Costa</h1>
 <h3 align="center">Front-End & Mobile Software Engineer</h3>
 
 <p align="left">
@@ -11,6 +11,9 @@
   </a>
   <a href="mailto:henrique.costa.carreiras@gmail.com">
     <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+  <a href="https://henriquebenedictocosta.vercel.app/" target="_blank">
+    <img src="https://img.shields.io/badge/Portfolio-1E40AF?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
   </a>
   <a href="https://github.com/HenriqueCosta05" target="_blank">
     <img src="https://img.shields.io/github/followers/HenriqueCosta05?label=Follow&style=for-the-badge&logo=github&color=181717&logoColor=white" alt="GitHub followers" />
@@ -35,6 +38,12 @@
   <img src="https://img.shields.io/badge/Material_UI-007FFF?style=for-the-badge&logo=mui&logoColor=white" alt="Material UI" />
   <img src="https://img.shields.io/badge/Styled_Components-DB7093?style=for-the-badge&logo=styledcomponents&logoColor=white" alt="Styled Components" />
   <img src="https://img.shields.io/badge/Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Motion" />
+  <img src="https://img.shields.io/badge/Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white" alt="Redux Toolkit" />
+  <img src="https://img.shields.io/badge/RxJS-B7178C?style=for-the-badge&logo=reactivex&logoColor=white" alt="RxJS" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Storybook-FF4785?style=for-the-badge&logo=storybook&logoColor=white" alt="Storybook" />
+  <img src="https://img.shields.io/badge/D3.js-F9A03C?style=for-the-badge&logo=d3dotjs&logoColor=white" alt="D3.js" />
+  <img src="https://img.shields.io/badge/Sanity-F36458?style=for-the-badge&logo=sanity&logoColor=white" alt="Sanity" />
 </p>
 
 **Mobile**
@@ -50,20 +59,64 @@
 **Server**
 
 <p align="left">
+  <img src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" alt="NestJS" />
+  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
   <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
   <img src="https://img.shields.io/badge/Spring-6DB33F?style=for-the-badge&logo=spring&logoColor=white" alt="Spring" />
   <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
-  <img src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+</p>
+
+**Systems & CLI**
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+</p>
+
+**Data & Infra**
+
+<p align="left">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma" />
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white" alt="Prometheus" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/Nx-143055?style=for-the-badge&logo=nx&logoColor=white" alt="Nx" />
+</p>
+
+**Testing & Security**
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright" />
+  <img src="https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white" alt="Jest" />
+  <img src="https://img.shields.io/badge/CodeQL-181717?style=for-the-badge&logo=github&logoColor=white" alt="CodeQL" />
 </p>
 
 ---
 
-### ⚡ Recent Projects
+### Recent Projects
 | Project | Description
 | :--- | :---
-| **Chaos API** | GoLang CLI that inject controlled failures (delay, random errors, timeouts, etc.) to validate APIs resilience before deploying to production
-| **Replay Engine** | Blackbox Playwright-powered CLI for recording user journeys on any website, saving them as reusable templates, grouping them into playbooks, and running them under different locally-registered user profiles
-| **React Debug Machine** | Unified runtime debugger for React: DOM events, states, logs, network e types in a panel.
+| **[Offline Messaging POC](https://github.com/HenriqueCosta05/Offline-Messaging-POC)** | Proof of concept for messaging without internet. Devices talk over the Offline Protocol mesh (Bluetooth LE and Wi-Fi Direct), and accounts and encrypted chats use Matrix. Nx monorepo with an Expo app, a React 19 web app and a Python WebSocket bridge. The code is unit-tested, but it has not run on a real device yet.
+| **[Agendai](https://github.com/HenriqueCosta05/Agendai)** | Multi-tenant scheduling API for clinics, built with NestJS, PostgreSQL and Docker Compose. Covers role-based auth, idempotent bookings, a cancellation policy, group classes with a waitlist, reminders through a transactional outbox, and Prometheus metrics. Schedule management and the WhatsApp and Google Calendar integrations are not implemented.
+| **[MobileBridge](https://github.com/HenriqueCosta05/MobileBridge)** | Rust CLI that records and analyzes how mobile apps interact with the OS on physical devices. It collects logcat, process, Perfetto and `dumpsys` data over adb, normalizes it into one event model, and links each finding to its evidence. Android works today, iOS is planned.
+| **[Lumina Auth](https://github.com/HenriqueCosta05/Lumina-Auth)** | Identity service that sits between client applications and identity providers. Built on Node.js 24, TypeScript, Express, Prisma and PostgreSQL, with stateless JWT sessions, multi-tenant admin and social login.
+| **[QLScanner](https://github.com/HenriqueCosta05/QLScanner)** | Zero-setup CodeQL pre-commit scanner for JavaScript/TypeScript. It installs and updates CodeQL, runs the official query suite, accepts custom queries, and writes Markdown reports through a CLI or an HTTP API.
+| **[Laya LLM Connector](https://github.com/HenriqueCosta05/Laya-LLM-Connector)** | Gateway between Laya, a local decision model that does not generate text, and Claude Code. It adds a `UserPromptSubmit` hook, an MCP server that classifies items in batches, and an authenticated local daemon.
+| **[Replay Engine](https://github.com/HenriqueCosta05/ReplayEngine)** | Blackbox Playwright-powered CLI for recording user journeys on any website, saving them as reusable templates, grouping them into playbooks, and running them under different locally-registered user profiles.
+| **[Chaos API](https://github.com/HenriqueCosta05/Chaos-API)** | Go CLI that injects controlled failures (delay, random errors, timeouts, 503) into HTTP requests to validate API resilience before production.
+| **[React Debug Machine](https://github.com/HenriqueCosta05/React-Debug-Machine)** | Unified runtime debugger for React: DOM events, state, logs, network and types in a single panel.
+| **[Vulnerability Scanner](https://github.com/HenriqueCosta05/VulnerabilityScanner)** | Node.js CLI that reads the changelogs of a project's dependencies and reports only the breaking changes that affect the codebase.
+| **[InfinityUI](https://github.com/HenriqueCosta05/InfinityUI)** | Experiment in React performance: an e-commerce-style interface with no pages, where products, cart, search and settings live on one virtualized surface designed for millions of items. Pre-implementation.
+| **[Lora DS](https://github.com/HenriqueCosta05/Lora_DS)** | Accessible design system built with Next.js, CSS Modules and React Aria Components.
+| **[Lora Charts](https://github.com/HenriqueCosta05/Lora-Charts)** | Chart library for Angular built on D3, with TypeScript and Storybook.
+| **[Document Editor](https://github.com/HenriqueCosta05/Document-Editor)** | Simulation of a document editor's features, built on ProseMirror.
+| **[notebooklm-ts-api](https://github.com/HenriqueCosta05/notebooklm-ts-api)** | Unofficial Node.js alternative to the `notebooklm-py` API, with Docker, an nginx proxy and GitHub Actions. Under development.
+| **[Restaurantto](https://github.com/HenriqueCosta05/Restaurantto-Web)** | Multiplatform point-of-sale system for restaurants. The web client uses Angular, RxJS and Tailwind CSS; the back ends are [Restaurantto-API](https://github.com/HenriqueCosta05/Restaurantto-API) (Kotlin) and [Restaurantto-Server](https://github.com/HenriqueCosta05/Restaurantto-Server) (Java).
 
 
 ---
