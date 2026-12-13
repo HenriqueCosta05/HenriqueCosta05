@@ -1,4 +1,4 @@
-import { Card } from "@/components/base";
+import { Card, CardSkeleton } from "@/components/base";
 import { getProjects } from "@/services";
 import { getLocaleKey } from "@/utils";
 import { useLocale, useTranslations } from "next-intl";
@@ -15,6 +15,7 @@ const Projects = () => {
     const [projects, setProjects] = useState<Project[]>([]);
     const [activeFilter, setActiveFilter] = useState<FilterType>('all');
     const [showAll, setShowAll] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         const fetchProjects = async () => {
@@ -22,7 +23,7 @@ const Projects = () => {
             setProjects(projects);
         };
 
-        fetchProjects();
+        fetchProjects().finally(() => setIsLoading(false));
     }, []);
 
     const featuredProjects = useMemo(() => projects.filter(project => project.featured), [projects]);
@@ -82,7 +83,11 @@ const Projects = () => {
                     />
                 ))}
             </S.StyledTabsContainer>
-            {filteredProjects.length === 0 ? (
+            {isLoading ? (
+                <S.StyledProjectGrid aria-busy="true">
+                    {[0, 1, 2, 3].map((i) => <CardSkeleton key={i} lines={5} />)}
+                </S.StyledProjectGrid>
+            ) : filteredProjects.length === 0 ? (
                 <S.StyledEmptyState
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}

@@ -4,18 +4,19 @@ import { useEffect, useState } from 'react';
 import { Article } from '../../../../sanity';
 import { getArticles } from '@/services';
 import { getLocaleKey } from '@/utils';
-import { Card } from '@/components/base';
+import { Card, CardSkeleton } from '@/components/base';
 
 const Articles = () => {
     const t = useTranslations();
     const [articles, setArticles] = useState<Article[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         const fetchArticles = async () => {
             const response = await getArticles();
             setArticles(response);
         };
-        fetchArticles();
+        fetchArticles().finally(() => setIsLoading(false));
     }, []);
 
     const locale = useLocale();
@@ -25,7 +26,8 @@ const Articles = () => {
         <>
         <S.StyledArticleTitle>{t('articles.title')}</S.StyledArticleTitle>
         <S.StyledArticleDescription>{t('articles.description')}</S.StyledArticleDescription>
-        <S.StyledArticleGrid>
+        <S.StyledArticleGrid aria-busy={isLoading}>
+            {isLoading && <><CardSkeleton /><CardSkeleton /></>}
             {articles.map((article) => (
                 <S.StyledArticleCard key={article.slug.current}>
                     <Card

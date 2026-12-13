@@ -1,4 +1,4 @@
-import { Card } from "@/components/base";
+import { Card, CardSkeleton } from "@/components/base";
 import * as S from "./education.styles";
 import { useTranslations, useLocale } from "next-intl";
 import type { Education as APIEducation } from "../../../../sanity/types/education";
@@ -9,6 +9,7 @@ import { dateStringToLocaleDate, getLocaleKey, portableTextToBulletPoints } from
 
 const Education = () => {
     const [educationsData, setEducationsData] = useState<APIEducation[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
     const currentLocale = useLocale();
     const t = useTranslations("education");
 
@@ -17,14 +18,15 @@ const Education = () => {
             const data = await getEducations();
             setEducationsData(data);
         };
-        fetchEducationsDataArr();
+        fetchEducationsDataArr().finally(() => setIsLoading(false));
     }, []);
 
     return (
         <S.StyledEducationSection id="education">
             <S.StyledEducationTitle>{t("title")}</S.StyledEducationTitle>
             <S.StyledEducationDescription>{t("description")}</S.StyledEducationDescription>
-            <S.StyledEducationGrid>
+            <S.StyledEducationGrid aria-busy={isLoading}>
+                {isLoading && <CardSkeleton lines={4} />}
                 {educationsData.map((education) => {
                     const localeKey = getLocaleKey(currentLocale);
 
