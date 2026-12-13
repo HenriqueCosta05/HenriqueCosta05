@@ -8,8 +8,10 @@ export const StyledCardWrapper = styled(motion.section)<{$orientation?: "horizon
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     padding: 24px;
     transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-    cursor: pointer;
     border: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box;
     position: relative;
     overflow: hidden;
 
@@ -19,29 +21,16 @@ export const StyledCardWrapper = styled(motion.section)<{$orientation?: "horizon
     align-items: ${props => props.$orientation === "horizontal" ? "center" : "flex-start"};
     gap: 16px;
 
-    &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-        transition: left 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
-    }
-
     &:hover {
-        transform: translateY(-8px) scale(1.02);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
         border-color: rgba(30, 64, 175, 0.3);
-
-        &::before {
-            left: 100%;
-        }
     }
 
-    &:active {
-        transform: translateY(-4px) scale(1.01);
+    @media (prefers-reduced-motion: reduce) {
+        &:hover {
+            transform: none;
+        }
     }
 `;
 
@@ -51,42 +40,20 @@ export const StyledCardImage = styled.div`
     border-radius: 12px;
     overflow: hidden;
     margin-bottom: 16px;
-    background: linear-gradient(135deg, var(--primary, #1e40af), var(--secondary, #000000));
+    background: linear-gradient(135deg, #1e40af, #1e3a8a);
     position: relative;
 
     img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
-        filter: brightness(1) contrast(1);
     }
 
-    &::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), rgba(0, 0, 0, 0.1));
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    }
-
-    &:hover {
-        img {
-            transform: scale(1.1);
-            filter: brightness(1.1) contrast(1.1);
-        }
-
-        &::after {
-            opacity: 1;
-        }
-    }
 `;
 
 export const StyledCardContent = styled.div`
+    width: 100%;
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -96,13 +63,9 @@ export const StyledCardContent = styled.div`
 export const StyledCardTitle = styled.h3`
     font-size: 1.5rem;
     font-weight: 700;
-    color: #333;
     margin: 0;
     line-height: 1.3;
-    background: linear-gradient(to right, #1e40af, #1e3a8a, #000000);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: #1e3a8a;
 `;
 
 
@@ -110,25 +73,26 @@ export const StyledCardSubtitleWrapper = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     width: 100%;
-    gap: 4px;
+    gap: 4px 16px;
 `;
 
-export const StyledCardSubtitle = styled.h4`
+export const StyledCardSubtitle = styled.p`
     font-size: 1rem;
     font-weight: 500;
-    color: #666;
+    color: #595959;
     margin: 0;
     line-height: 1.4;
 `;
 
 export const StyledCardDescription = styled.p`
     font-size: 0.95rem;
-    color: #777;
+    color: #595959;
     line-height: 1.6;
     margin: 0;
     text-align: left;
+    max-width: 58ch;
 `;
 
 export const StyledCardFlags = styled.div`
@@ -138,25 +102,14 @@ export const StyledCardFlags = styled.div`
     margin: 8px 0;
 `;
 
-export const StyledCardFlag = styled.span<{ $hovered?: boolean }>`
-    background: ${props => props.$hovered
-        ? 'linear-gradient(to right, #1e40af, #1e3a8a, #000000)'
-        : 'rgba(30, 64, 175, 0.1)'
-    };
-    color: ${props => props.$hovered ? '#fff' : 'var(--primary, #1e40af)'};
+export const StyledCardFlag = styled.span`
+    background: rgba(30, 64, 175, 0.08);
+    color: #1e3a8a;
     padding: 6px 12px;
     border-radius: 20px;
     font-size: 0.85rem;
     font-weight: 500;
-    transition: all 0.3s ease;
-    border: 1px solid var(--primary, #1e40af);
-    cursor: pointer;
-
-    &:hover {
-        background: linear-gradient(to right, #1e40af, #1e3a8a, #000000);
-        color: #fff;
-        transform: translateY(-1px);
-    }
+    border: 1px solid rgba(30, 64, 175, 0.35);
 `;
 
 export const StyledCardCTA = styled(motion.a)`
@@ -192,7 +145,8 @@ export const StyledCardRow = styled.div`
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
-    margin-top: 16px;
+    margin-top: auto;
+    padding-top: 16px;
     width: 100%;
 `;
 
@@ -200,19 +154,21 @@ export const StyledCardBulletPoints = styled.ul`
     list-style: none;
     padding: 0;
     margin: 0;
+    max-width: 58ch;
 `;
 
 export const StyledCardBulletPoint = styled.li`
     position: relative;
-    padding-left: 16px;
+    padding-left: 20px;
     margin-bottom: 8px;
+    text-align: left;
+    line-height: 1.6;
 
     &::before {
         content: '';
         position: absolute;
         left: 0;
-        top: 50%;
-        transform: translateY(-50%);
+        top: 0.6em;
         width: 8px;
         height: 8px;
         border-radius: 50%;

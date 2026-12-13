@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import Link from "next/link";
 import styled from "styled-components";
 
 export const StyledDetailedProjectWrapper = styled(motion.div)`
@@ -18,11 +19,7 @@ export const StyledDetailedProjectTitle = styled(motion.h1)`
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 20px;
-    background: linear-gradient(to right, #1e40af, #1e3a8a, #000000);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: #1e3a8a;
     text-align: center;
 
     @media (min-width: 768px) {
@@ -31,7 +28,7 @@ export const StyledDetailedProjectTitle = styled(motion.h1)`
     }
 `;
 
-export const StyledDetailedProjectSubtitle = styled(motion.h3)`
+export const StyledDetailedProjectSubtitle = styled(motion.h2)`
     font-size: 1.5rem;
     font-weight: 600;
     color: var(--text, #333);
@@ -58,8 +55,9 @@ export const StyledDetailedProjectSubtitle = styled(motion.h3)`
 export const StyledDetailedProjectDescription = styled(motion.p)`
     font-size: 1.125rem;
     line-height: 1.7;
-    color: var(--text, #666);
+    color: var(--text, #595959);
     margin-bottom: 24px;
+    max-width: 75ch;
 
     @media (min-width: 768px) {
         font-size: 1.2rem;
@@ -81,7 +79,8 @@ export const StyledDetailedProjectButtonWrapper = styled(motion.div)`
 
 export const StyledDetailedProjectImage = styled(motion.img)`
     width: 100%;
-    height: 75vh;
+    max-height: 75vh;
+    aspect-ratio: 16 / 9;
     border-radius: 6px;
     margin: 24px 0;
     object-fit: cover;
@@ -110,7 +109,7 @@ export const StyledTechChip = styled(motion.span)`
     &:hover {
         transform: translateY(-2px);
         box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
-        background: linear-gradient(to right, #1e40af, #1e3a8a, #000000);
+        background: #1e3a8a;
         color: white;
         border-color: transparent;
     }
@@ -233,4 +232,28 @@ export const StyledGridImage = styled(motion.img)`
     transform: scale(1.03);
     box-shadow: 0 8px 24px rgba(0,0,0,0.15);
   }
+`;
+
+export const StyledBackLink = styled(Link)`
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 1200px;
+    margin: 16px 40px 0;
+    color: #1e3a8a;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    @media (min-width: 1280px) {
+        margin-left: calc((100% - 1200px) / 2);
+    }
+
+    @media (max-width: 768px) {
+        margin: 8px 16px 0;
+    }
 `;

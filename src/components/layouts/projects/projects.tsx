@@ -1,4 +1,4 @@
-import { Card } from "@/components/base";
+import { Card, CardSkeleton } from "@/components/base";
 import { getProjects } from "@/services";
 import { getLocaleKey } from "@/utils";
 import { useLocale, useTranslations } from "next-intl";
@@ -8,26 +8,36 @@ import * as S from "./projects.style";
 
 type FilterType = 'all' | Project['projectType'];
 
-const Projects = () => {
+const Projects = ({ initialData }: { initialData?: Project[] }) => {
     const t = useTranslations("projects");
     const currentLocale = useLocale();
 
-    const [projects, setProjects] = useState<Project[]>([]);
+    const [projects, setProjects] = useState<Project[]>(initialData ?? []);
     const [activeFilter, setActiveFilter] = useState<FilterType>('all');
+    const [showAll, setShowAll] = useState(false);
+    const [isLoading, setIsLoading] = useState(initialData === undefined);
 
     useEffect(() => {
+        if (initialData !== undefined) return;
         const fetchProjects = async () => {
             const projects = await getProjects();
             setProjects(projects);
         };
 
-        fetchProjects();
-    }, []);
+        fetchProjects().finally(() => setIsLoading(false));
+    }, [initialData]);
+
+    const featuredProjects = useMemo(() => projects.filter(project => project.featured), [projects]);
 
     const filteredProjects = useMemo(() => {
-        if (activeFilter === 'all') return projects;
-        return projects.filter(project => project.projectType === activeFilter);
-    }, [projects, activeFilter]);
+        if (activeFilter !== 'all') return projects.filter(project => project.projectType === activeFilter);
+        if (!showAll && featuredProjects.length > 0) return featuredProjects;
+        return projects;
+    }, [projects, activeFilter, showAll, featuredProjects]);
+
+    const hiddenCount = activeFilter === 'all' && !showAll && featuredProjects.length > 0
+        ? projects.length - featuredProjects.length
+        : 0;
 
     const tabs: { label: string; value: FilterType }[] = [
         { label: t('tabs.all'), value: 'all' },
@@ -42,10 +52,6 @@ const Projects = () => {
     return (
         <S.StyledProjectSection
             id="projects"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
         >
             <S.StyledProjectTitle
                 initial={{ opacity: 0, y: 30 }}
@@ -78,7 +84,11 @@ const Projects = () => {
                     />
                 ))}
             </S.StyledTabsContainer>
-            {filteredProjects.length === 0 ? (
+            {isLoading ? (
+                <S.StyledProjectGrid aria-busy="true">
+                    {[0, 1, 2, 3].map((i) => <CardSkeleton key={i} lines={5} />)}
+                </S.StyledProjectGrid>
+            ) : filteredProjects.length === 0 ? (
                 <S.StyledEmptyState
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -98,31 +108,23 @@ const Projects = () => {
                 </S.StyledEmptyState>
             ) : (
             <S.StyledProjectGrid
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.5 }}
             >
                 {filteredProjects.map((project, index) => {
                     const localeKey = getLocaleKey(currentLocale);
                     return (
                         <S.StyledProjectCard
-                            key={index}
-                            initial={{ opacity: 0, y: 40, scale: 0.95 }}
-                            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                            viewport={{ once: true }}
+                            key={project.slug.current}
+                            initial={{ opacity: 0, y: 24 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: "some" }}
                             transition={{
-                                duration: 0.6,
-                                ease: "easeOut",
-                                delay: 0.7 + (index * 0.2)
-                            }}
-                            whileHover={{
-                                y: -5,
-                                transition: { duration: 0.2 }
+                                duration: 0.45,
+                                ease: [0.22, 1, 0.36, 1],
+                                delay: (index % 3) * 0.08
                             }}
                         >
                             <Card
-                                image={project.projectImage ? { src: project.projectImage.asset.url, alt: String(project.projectName) } : undefined}
+                                image={project.projectImage ? { src: project.projectImage.asset.url, alt: project.projectName[localeKey] } : undefined}
                                 title={project.projectName[localeKey]}
                                 description={project.shortDescription[localeKey]}
                                 bulletPoints={project.highlights?.[localeKey]}
@@ -135,7 +137,14 @@ const Projects = () => {
                         </S.StyledProjectCard>
                     )
                 })}
-            </S.StyledProjectGrid>            )}        </S.StyledProjectSection>
+            </S.StyledProjectGrid>
+            )}
+            {hiddenCount > 0 && (
+                <S.StyledShowAllButton type="button" onClick={() => setShowAll(true)}>
+                    {t('showAll', { count: projects.length })}
+                </S.StyledShowAllButton>
+            )}
+        </S.StyledProjectSection>
     )
 }
 

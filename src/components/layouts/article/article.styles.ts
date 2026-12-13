@@ -32,11 +32,7 @@ export const StyledArticleTitle = styled(motion.h1)`
     font-size: 2rem;
     font-weight: 700;
     margin-bottom: 16px;
-    background: linear-gradient(to right, #1e40af, #1e3a8a, #000000);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: #1e3a8a;
     line-height: 1.2;
 
     @media (min-width: 768px) {
@@ -104,13 +100,13 @@ export const StyledArticleContent = styled(motion.div)`
 
     h1 {
         font-size: 2rem;
-        border-bottom: 2px solid var(--primary, #b16cea);
+        border-bottom: 2px solid var(--primary, #1e40af);
         padding-bottom: 8px;
     }
 
     h2 {
         font-size: 1.75rem;
-        color: var(--primary, #b16cea);
+        color: var(--primary, #1e40af);
     }
 
     h3 {
@@ -123,7 +119,8 @@ export const StyledArticleContent = styled(motion.div)`
 
     p {
         margin: 16px 0;
-        text-align: justify;
+        text-align: left;
+        max-width: 70ch;
     }
 
     ul, ol {
@@ -138,10 +135,10 @@ export const StyledArticleContent = styled(motion.div)`
     blockquote {
         margin: 24px 0;
         padding: 16px 24px;
-        border-left: 4px solid var(--primary, #b16cea);
+        border: 1px solid rgba(30, 64, 175, 0.25);
         background: rgba(30, 64, 175, 0.05);
         font-style: italic;
-        border-radius: 0 8px 8px 0;
+        border-radius: 8px;
     }
 
     code {
@@ -169,13 +166,13 @@ export const StyledArticleContent = styled(motion.div)`
     }
 
     a {
-        color: var(--primary, #b16cea);
+        color: var(--primary, #1e40af);
         text-decoration: none;
         border-bottom: 1px solid transparent;
         transition: border-color 0.2s ease;
 
         &:hover {
-            border-bottom-color: var(--primary, #b16cea);
+            border-bottom-color: var(--primary, #1e40af);
         }
     }
 
@@ -202,7 +199,7 @@ export const StyledLoadingSpinner = styled.div`
     width: 40px;
     height: 40px;
     border: 3px solid rgba(30, 64, 175, 0.2);
-    border-top: 3px solid var(--tertiary);
+    border-top-color: #1e40af;
     border-radius: 50%;
     animation: spin 1s linear infinite;
 

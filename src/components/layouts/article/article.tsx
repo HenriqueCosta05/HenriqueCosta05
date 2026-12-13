@@ -8,16 +8,17 @@ import { PortableText } from '@portabletext/react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/base';
 
-const Article = ({ articleSlug }: { articleSlug: string }) => {
+const Article = ({ articleSlug, initialArticle }: { articleSlug: string; initialArticle?: ArticleType | null }) => {
     const t = useTranslations();
     const router = useRouter();
 
     const locale = useLocale();
     const localeKey = getLocaleKey(locale);
-    const [article, setArticle] = useState<ArticleType | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const [article, setArticle] = useState<ArticleType | null>(initialArticle ?? null);
+    const [isLoading, setIsLoading] = useState(!initialArticle);
 
     useEffect(() => {
+        if (initialArticle) return;
         const fetchArticle = async () => {
             try {
                 setIsLoading(true);
@@ -31,7 +32,7 @@ const Article = ({ articleSlug }: { articleSlug: string }) => {
         };
 
         fetchArticle();
-    }, [articleSlug]);
+    }, [articleSlug, initialArticle]);
 
     const formatDate = (dateString: string) => {
         return new Date(dateString).toLocaleDateString(locale, {
@@ -68,7 +69,7 @@ const Article = ({ articleSlug }: { articleSlug: string }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
         >
-            <Button href="/" txt={t('shared.back')}></Button>
+            <Button href="/#articles" txt={t('shared.back')} />
 
             <S.StyledArticleHeader>
                 <S.StyledArticleTitle
@@ -79,17 +80,9 @@ const Article = ({ articleSlug }: { articleSlug: string }) => {
                     {article.title[localeKey]}
                 </S.StyledArticleTitle>
 
-                {(article.publishedAt || article.excerpt?.[localeKey]) && (
+                {article.publishedAt && (
                     <S.StyledArticleMeta>
-                        {article.publishedAt && (
-                            <span>{formatDate(article.publishedAt)}</span>
-                        )}
-                        {article.publishedAt && article.excerpt?.[localeKey] && (
-                            <span>•</span>
-                        )}
-                        {article.excerpt?.[localeKey] && (
-                            <PortableText value={article.excerpt[localeKey]} />
-                        )}
+                        <span>{formatDate(article.publishedAt)}</span>
                     </S.StyledArticleMeta>
                 )}
 

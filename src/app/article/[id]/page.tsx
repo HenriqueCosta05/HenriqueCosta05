@@ -92,7 +92,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     __html: JSON.stringify(breadcrumbSchema),
                 }}
             />
-            <ArticleScreen articleSlug={id} />
+            <ArticleScreen articleSlug={id} initialArticle={article} />
         </>
     );
 }

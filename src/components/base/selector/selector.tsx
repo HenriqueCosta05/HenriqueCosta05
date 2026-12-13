@@ -1,14 +1,16 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { SelectorProps } from "./selector.interface";
 import {
     StyledSelectorButton,
     StyledPopover,
     StyledOptionButton,
     OptionContent,
-    OptionLabel
+    OptionLabel,
+    OptionCheck
 } from "./selector.styles";
 
-const Selector = ({ options, selectedOption, onChange }: SelectorProps) => {
+const Selector = ({ options, selectedOption, onChange, ariaLabel }: SelectorProps) => {
+    const menuId = useId();
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
     const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -20,20 +22,23 @@ const Selector = ({ options, selectedOption, onChange }: SelectorProps) => {
     };
 
     const open = Boolean(anchorEl);
+    const selected = options.find(option => option.value === selectedOption);
 
     return (
         <>
             <StyledSelectorButton
-                aria-label="select"
-                aria-controls={open ? "simple-menu" : undefined}
+                aria-label={ariaLabel}
+                aria-controls={open ? menuId : undefined}
                 aria-haspopup="true"
+                aria-expanded={open}
                 onClick={handleClick}
             >
-                {options.find(option => option.value === selectedOption)?.icon}
+                {selected?.icon}
+                <span>{selected?.shortLabel ?? selected?.label ?? selected?.value}</span>
             </StyledSelectorButton>
 
             <StyledPopover
-                id="simple-menu"
+                id={menuId}
                 anchorEl={anchorEl}
                 open={open}
                 onClose={handleClose}
@@ -50,6 +55,7 @@ const Selector = ({ options, selectedOption, onChange }: SelectorProps) => {
                     {options.map((option) => (
                         <StyledOptionButton
                             key={option.value}
+                            aria-current={option.value === selectedOption ? "true" : undefined}
                             onClick={() => {
                                 onChange?.(option.value);
                                 handleClose();
@@ -58,6 +64,11 @@ const Selector = ({ options, selectedOption, onChange }: SelectorProps) => {
                             <OptionContent>
                                 {option.icon}
                                 <OptionLabel>{option.label || option.value}</OptionLabel>
+                                {option.value === selectedOption && (
+                                    <OptionCheck aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M3 8.5l3.2 3.2L13 5" />
+                                    </OptionCheck>
+                                )}
                             </OptionContent>
                         </StyledOptionButton>
                     ))}

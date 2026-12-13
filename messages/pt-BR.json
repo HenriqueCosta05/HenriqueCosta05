@@ -13,8 +13,11 @@
       "experience": "Experiência",
       "projects": "Projetos",
       "articles": "Artigos",
-      "contact": "Entre em contato!"
-    }
+      "contact": "Entre em contato"
+    },
+    "language": "Idioma",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu"
   },
   "hero": {
     "image": "/profile_image.jpg",
@@ -23,8 +26,9 @@
     "header": "Front-End & Mobile",
     "contactHref": "/contact",
     "description": "Sou um Desenvolvedor Front-End & Mobile com sólida experiência em JavaScript, React.js, React Native, Next.js, TypeScript e Node.js, construindo aplicações web modernas, escaláveis e de alto desempenho.",
-    "cta": "Entre em contato!",
-    "downloadResume": "Baixe meu CV"
+    "cta": "Entre em contato",
+    "downloadResume": "Baixe meu CV",
+    "imageAlt": "Foto de Henrique Costa"
   },
   "experience": {
     "title": "Experiência",
@@ -85,7 +89,7 @@
     },
     "shared": {
       "cta": {
-        "text": "Saber mais",
+        "text": "Ver projeto",
         "href": "/project/{slug}"
       }
     },
@@ -199,11 +203,14 @@
           }
         }
       }
-    ]
+    ],
+    "showAll": "Ver todos os {count} projetos",
+    "back": "Voltar para projetos"
   },
   "articles": {
     "title": "Artigos",
-    "description": "Estes são alguns dos meus artigos que escrevi durante minha trajetória como desenvolvedor."
+    "description": "Estes são alguns dos meus artigos que escrevi durante minha trajetória como desenvolvedor.",
+    "back": "Voltar para artigos"
   },
   "footer": {
     "logo": "Henrique Costa",

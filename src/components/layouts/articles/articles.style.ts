@@ -4,7 +4,7 @@ import styled from "styled-components";
 export const StyledArticleSection = styled(motion.section)`
     padding: 80px 20px;
     background: var(--background, #fff);
-    max-width: 1600px;
+    max-width: 1200px;
     margin: 20px auto;
     text-align: center;
 
@@ -21,11 +21,7 @@ export const StyledArticleTitle = styled(motion.h2)`
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 20px;
-    background: linear-gradient(to right, #1e40af, #1e3a8a, #000000);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: #1e3a8a;
     text-align: center;
 
     @media (min-width: 768px) {
@@ -37,10 +33,11 @@ export const StyledArticleTitle = styled(motion.h2)`
 export const StyledArticleGrid = styled(motion.div)`
     display: grid;
     margin-top: 48px;
-    max-width: 1400px;
+    width: min(1200px, calc(100% - 40px));
     margin-left: auto;
     margin-right: auto;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    align-items: stretch;
+    grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
     gap: 32px;
 
     @media (max-width: 768px) {
@@ -53,36 +50,27 @@ export const StyledArticleGrid = styled(motion.div)`
     @media (min-width: 1200px) {
         gap: 40px;
         margin-top: 56px;
-        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
     }
 `;
 
 export const StyledArticleCard = styled(motion.div)`
     width: 100%;
-    will-change: transform;
-    transform-style: preserve-3d;
-    backface-visibility: hidden;
 
-    &:nth-child(even) {
-        transform: translateY(20px);
-    }
-
-    @media (max-width: 768px) {
-        &:nth-child(even) {
-            transform: translateY(0);
-        }
+    & > section {
+        height: 100%;
     }
 `;
 
 export const StyledArticleDescription = styled(motion.p)`
     font-size: 1.125rem;
-    color: #666;
+    color: #595959;
     margin-bottom: 40px;
-    max-width: 800px;
+    max-width: 62ch;
     margin-left: auto;
     margin-right: auto;
     line-height: 1.6;
-    text-align: left;
+    text-align: center;
 
     @media (min-width: 600px) {
         font-size: 1.25rem;

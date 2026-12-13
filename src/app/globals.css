@@ -1,14 +1,46 @@
+/* Navy brand tokens. The previous purple and coral values are removed. */
 :root {
-  --primary: #b16cea;
-  --secondary: #ff5e69;
-  --tertiary: #ff8a56;
-  --quaternary: #ffa84b;
+  --primary: #1e40af;
+  --secondary: #1e3a8a;
   --background: #fff;
-  --text: #666;
+  --text: #595959;
+  --text-secondary: #595959;
+  --text-primary: #333;
+  --focus-ring: #1e40af;
 }
 
 body {
   background: var(--background);
   color: #333;
   font-family: var(--font-plus-jakarta-sans);
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: rgba(30, 64, 175, 0.2);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
