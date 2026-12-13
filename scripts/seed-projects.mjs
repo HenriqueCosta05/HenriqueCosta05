@@ -34,6 +34,8 @@ const parseSkill = (raw) => {
   return { _type: "skill", name: highlighted ? raw.slice(1) : raw, highlighted };
 };
 
+const repoNames = (project) => [project.repo, ...(project.repoAliases ?? [])];
+
 const toDocument = (project, index) => {
   const doc = {
     _id: `project-${project.slug}`,
@@ -139,13 +141,16 @@ const readConfig = () => {
 
 const normalize = (value) => String(value ?? "").trim().toLowerCase();
 
-const findExisting = (doc, existing) => {
+const findExisting = (doc, existing, repos) => {
   const byId = existing.find((item) => item._id === doc._id || item._id === `drafts.${doc._id}`);
   if (byId) return `a document with _id ${byId._id} exists`;
   const bySlug = existing.find((item) => normalize(item.slug) === normalize(doc.slug.current));
   if (bySlug) return `slug "${doc.slug.current}" is used by ${bySlug._id}`;
   const byName = existing.find((item) => normalize(item.name) === normalize(doc.projectName.en));
   if (byName) return `name "${doc.projectName.en}" is used by ${byName._id}`;
+  const wanted = repos.map((repo) => normalize(repoUrl(repo)));
+  const byRepo = existing.find((item) => wanted.includes(normalize(item.repoUrl).replace(/\/+$/, "")));
+  if (byRepo) return `repository ${byRepo.repoUrl} is used by ${byRepo._id} ("${byRepo.name}")`;
   return null;
 };
 
@@ -168,13 +173,13 @@ const main = async () => {
   });
 
   const existing = await client.fetch(
-    `*[_type == "project"]{ _id, "slug": slug.current, "name": projectName.en }`,
+    `*[_type == "project"]{ _id, "slug": slug.current, "name": projectName.en, "repoUrl": viewCode.href }`,
   );
   console.log(`Dataset "${dataset}" has ${existing.length} project document(s).`);
 
   const toCreate = [];
-  for (const doc of documents) {
-    const reason = findExisting(doc, existing);
+  for (const [index, doc] of documents.entries()) {
+    const reason = findExisting(doc, existing, repoNames(projects[index]));
     if (reason) {
       console.log(`skip    ${doc.slug.current}: ${reason}`);
     } else {

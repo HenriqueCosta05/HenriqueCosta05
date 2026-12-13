@@ -671,6 +671,7 @@ export const projects = [
   {
     slug: "react-debug-machine",
     repo: "React-Debug-Machine",
+    repoAliases: ["React-TimeMachine"], // former repository name, still used by the existing "React Time Machine" document
     name: "React Debug Machine",
     projectType: "web-app",
     skills: ["*React", "*TypeScript", "pnpm", "npm"],
