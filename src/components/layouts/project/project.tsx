@@ -9,21 +9,23 @@ import { getLocaleKey } from '@/utils';
 
 interface DetailedProjectProps {
     projectSlug: string;
+    initialProject?: Project | null;
 }
 
-const DetailedProject = ({ projectSlug }: DetailedProjectProps) => {
+const DetailedProject = ({ projectSlug, initialProject }: DetailedProjectProps) => {
     const t = useTranslations('projects')
 
-    const [detailedProject, setDetailedProject] = useState<Project | null>(null);
+    const [detailedProject, setDetailedProject] = useState<Project | null>(initialProject ?? null);
 
     useEffect(() => {
+        if (initialProject) return;
         const fetchProject = async () => {
             const project = await getProjectBySlug(projectSlug);
             setDetailedProject(project);
         };
 
         fetchProject();
-    }, [projectSlug]);
+    }, [projectSlug, initialProject]);
 
     const locale = useLocale();
     const localeKey = getLocaleKey(locale);

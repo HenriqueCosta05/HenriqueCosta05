@@ -7,19 +7,20 @@ import { getExperiences } from "@/services";
 import { dateStringToLocaleDate, getLocaleKey, portableTextToBulletPoints } from "@/utils";
 
 
-const Experience = () => {
-    const [experiencesData, setExperiencesData] = useState<APIExperience[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+const Experience = ({ initialData }: { initialData?: APIExperience[] }) => {
+    const [experiencesData, setExperiencesData] = useState<APIExperience[]>(initialData ?? []);
+    const [isLoading, setIsLoading] = useState(initialData === undefined);
     const currentLocale = useLocale();
     const t = useTranslations("experience");
 
     useEffect(() => {
+        if (initialData !== undefined) return;
         const fetchExperiencesDataArr = async () => {
             const data = await getExperiences();
             setExperiencesData(data);
         };
         fetchExperiencesDataArr().finally(() => setIsLoading(false));
-    }, []);
+    }, [initialData]);
 
     return (
         <S.StyledExperienceSection id="experience">

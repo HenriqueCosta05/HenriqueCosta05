@@ -8,23 +8,24 @@ import * as S from "./projects.style";
 
 type FilterType = 'all' | Project['projectType'];
 
-const Projects = () => {
+const Projects = ({ initialData }: { initialData?: Project[] }) => {
     const t = useTranslations("projects");
     const currentLocale = useLocale();
 
-    const [projects, setProjects] = useState<Project[]>([]);
+    const [projects, setProjects] = useState<Project[]>(initialData ?? []);
     const [activeFilter, setActiveFilter] = useState<FilterType>('all');
     const [showAll, setShowAll] = useState(false);
-    const [isLoading, setIsLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(initialData === undefined);
 
     useEffect(() => {
+        if (initialData !== undefined) return;
         const fetchProjects = async () => {
             const projects = await getProjects();
             setProjects(projects);
         };
 
         fetchProjects().finally(() => setIsLoading(false));
-    }, []);
+    }, [initialData]);
 
     const featuredProjects = useMemo(() => projects.filter(project => project.featured), [projects]);
 

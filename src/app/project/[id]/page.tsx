@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     __html: JSON.stringify(breadcrumbSchema),
                 }}
             />
-            <ProjectScreen projectSlug={id} />
+            <ProjectScreen projectSlug={id} initialProject={project} />
         </>
     );
 }

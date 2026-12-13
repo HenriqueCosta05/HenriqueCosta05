@@ -8,16 +8,17 @@ import { PortableText } from '@portabletext/react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/base';
 
-const Article = ({ articleSlug }: { articleSlug: string }) => {
+const Article = ({ articleSlug, initialArticle }: { articleSlug: string; initialArticle?: ArticleType | null }) => {
     const t = useTranslations();
     const router = useRouter();
 
     const locale = useLocale();
     const localeKey = getLocaleKey(locale);
-    const [article, setArticle] = useState<ArticleType | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const [article, setArticle] = useState<ArticleType | null>(initialArticle ?? null);
+    const [isLoading, setIsLoading] = useState(!initialArticle);
 
     useEffect(() => {
+        if (initialArticle) return;
         const fetchArticle = async () => {
             try {
                 setIsLoading(true);
@@ -31,7 +32,7 @@ const Article = ({ articleSlug }: { articleSlug: string }) => {
         };
 
         fetchArticle();
-    }, [articleSlug]);
+    }, [articleSlug, initialArticle]);
 
     const formatDate = (dateString: string) => {
         return new Date(dateString).toLocaleDateString(locale, {

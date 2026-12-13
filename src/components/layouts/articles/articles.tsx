@@ -6,18 +6,19 @@ import { getArticles } from '@/services';
 import { getLocaleKey } from '@/utils';
 import { Card, CardSkeleton } from '@/components/base';
 
-const Articles = () => {
+const Articles = ({ initialData }: { initialData?: Article[] }) => {
     const t = useTranslations();
-    const [articles, setArticles] = useState<Article[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+    const [articles, setArticles] = useState<Article[]>(initialData ?? []);
+    const [isLoading, setIsLoading] = useState(initialData === undefined);
 
     useEffect(() => {
+        if (initialData !== undefined) return;
         const fetchArticles = async () => {
             const response = await getArticles();
             setArticles(response);
         };
         fetchArticles().finally(() => setIsLoading(false));
-    }, []);
+    }, [initialData]);
 
     const locale = useLocale();
     const localeKey = getLocaleKey(locale);

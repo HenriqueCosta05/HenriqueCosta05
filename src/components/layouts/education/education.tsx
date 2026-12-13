@@ -7,19 +7,20 @@ import { getEducations } from "@/services";
 import { dateStringToLocaleDate, getLocaleKey, portableTextToBulletPoints } from "@/utils";
 
 
-const Education = () => {
-    const [educationsData, setEducationsData] = useState<APIEducation[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+const Education = ({ initialData }: { initialData?: APIEducation[] }) => {
+    const [educationsData, setEducationsData] = useState<APIEducation[]>(initialData ?? []);
+    const [isLoading, setIsLoading] = useState(initialData === undefined);
     const currentLocale = useLocale();
     const t = useTranslations("education");
 
     useEffect(() => {
+        if (initialData !== undefined) return;
         const fetchEducationsDataArr = async () => {
             const data = await getEducations();
             setEducationsData(data);
         };
         fetchEducationsDataArr().finally(() => setIsLoading(false));
-    }, []);
+    }, [initialData]);
 
     return (
         <S.StyledEducationSection id="education">
