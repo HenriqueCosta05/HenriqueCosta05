@@ -1,5 +1,5 @@
 <h1 align="center">Hi, I'm Henrique Costa</h1>
-<h3 align="center">Front-End & Mobile Software Engineer</h3>
+<h3 align="center">Full-Stack Software Engineer</h3>
 
 <p align="left">
   Software Engineer who thinks in systems before reaching for a framework. I'm most interested in the decisions behind the code.
