@@ -23,6 +23,13 @@
 
 ---
 
+### Most Used
+Counted from manifests and config files across 34 repositories, forks excluded (December 2026).
+
+| Node.js | TypeScript | ESLint | React | GitHub Actions |
+| :---: | :---: | :---: | :---: | :---: |
+| 24 | 23 | 18 | 12 | 10 |
+
 ### Tech Stack
 
 **Web**
@@ -124,22 +131,22 @@
 ### Recent Projects
 | Project | Description
 | :--- | :---
-| **[Offline Messaging POC](https://github.com/HenriqueCosta05/Offline-Messaging-POC)** | Proof of concept for messaging without internet. Devices talk over the Offline Protocol mesh (Bluetooth LE and Wi-Fi Direct), and accounts and encrypted chats use Matrix. Nx monorepo with an Expo app, a React 19 web app and a Python WebSocket bridge. The code is unit-tested, but it has not run on a real device yet.
+| **[Offline Messaging POC](https://github.com/HenriqueCosta05/Offline-Messaging-POC)** | Proof of concept for messaging without internet. Devices talk over the Offline Protocol mesh (Bluetooth LE), and accounts and encrypted chats use Matrix. Nx monorepo with an Expo app, a React 19 web app and a Python WebSocket bridge. The code is unit-tested, but it has not run on a real device yet.
 | **[Agendai](https://github.com/HenriqueCosta05/Agendai)** | Multi-tenant scheduling API for clinics, built with NestJS, PostgreSQL and Docker Compose. Covers role-based auth, idempotent bookings, a cancellation policy, group classes with a waitlist, reminders through a transactional outbox, and Prometheus metrics. The WhatsApp and Google Calendar integrations are not implemented.
 | **[MobileBridge](https://github.com/HenriqueCosta05/MobileBridge)** | Rust CLI that records and analyzes how mobile apps interact with the OS on physical devices. It collects logcat, process, Perfetto and `dumpsys` data over adb, normalizes it into one event model, and links each finding to its evidence. Android works today, iOS is planned.
-| **[Lumina Auth](https://github.com/HenriqueCosta05/Lumina-Auth)** | Identity service that sits between client applications and identity providers. Built on Node.js 24, TypeScript, Express, Prisma and PostgreSQL, with stateless JWT sessions, multi-tenant admin and social login.
-| **[QLScanner](https://github.com/HenriqueCosta05/QLScanner)** | Zero-setup CodeQL pre-commit scanner for JavaScript/TypeScript. It installs and updates CodeQL, runs the official query suite, accepts custom queries, and writes Markdown reports through a CLI or an HTTP API.
+| **[Lumina Auth](https://github.com/HenriqueCosta05/Lumina-Auth)** | Identity service built on Node.js 24, TypeScript, Express, Prisma and PostgreSQL, with JWT sessions, refresh rotation, MFA and tenant policies. Social login is a placeholder and not ready for production.
+| **[QLScanner](https://github.com/HenriqueCosta05/QLScanner)** | CodeQL scanner that installs and updates CodeQL, runs the official query suite and writes Markdown reports, through a CLI, a pre-commit hook or an HTTP API.
 | **[Laya LLM Connector](https://github.com/HenriqueCosta05/Laya-LLM-Connector)** | Gateway between Laya, a local decision model that does not generate text, and Claude Code. It adds a `UserPromptSubmit` hook, an MCP server that classifies items in batches, and an authenticated local daemon.
 | **[Replay Engine](https://github.com/HenriqueCosta05/ReplayEngine)** | Blackbox Playwright-powered CLI for recording user journeys on any website, saving them as reusable templates, grouping them into playbooks, and running them under different locally-registered user profiles.
 | **[Chaos API](https://github.com/HenriqueCosta05/Chaos-API)** | Go CLI that injects controlled failures (delay, random errors, timeouts, 503) into HTTP requests to validate API resilience before production.
-| **[React Debug Machine](https://github.com/HenriqueCosta05/React-Debug-Machine)** | Unified runtime debugger for React: DOM events, state, logs, network and types in a single panel.
-| **[Vulnerability Scanner](https://github.com/HenriqueCosta05/VulnerabilityScanner)** | Planned Node.js CLI that reads dependency changelogs and reports only the breaking changes that affect a codebase. No code is published yet.
-| **[InfinityUI](https://github.com/HenriqueCosta05/InfinityUI)** | Experiment in React performance: an e-commerce-style interface with no pages, where products, cart, search and settings live on one virtualized surface designed for millions of items. Pre-implementation.
+| **[React Debug Machine](https://github.com/HenriqueCosta05/React-Debug-Machine)** | Records React state, DOM changes and network calls, and replays the DOM changes step by step. Work in progress.
+| **[Mobile AppSec Checker](https://github.com/HenriqueCosta05/VulnerabilityScanner)** | Read-only CLI that checks React Native and Expo apps for dependency CVEs, hardcoded secrets and Android/iOS hardening gaps, with a manual OWASP MASVS checklist.
+| **[InfinityUI](https://github.com/HenriqueCosta05/InfinityUI)** | Experiment in React performance: an e-commerce-style interface with no pages, where products, cart, search and settings live on one virtualized surface. Work in progress, not deployed.
 | **[Lora DS](https://github.com/HenriqueCosta05/Lora_DS)** | Accessible design system built with Next.js, CSS Modules and React Aria Components.
 | **[Lora Charts](https://github.com/HenriqueCosta05/Lora-Charts)** | Chart library for Angular built on D3, with TypeScript and Storybook.
 | **[Document Editor](https://github.com/HenriqueCosta05/Document-Editor)** | Simulation of a document editor's features, built on ProseMirror.
 | **[notebooklm-ts-api](https://github.com/HenriqueCosta05/notebooklm-ts-api)** | Unofficial Node.js alternative to the `notebooklm-py` API, with Docker, an nginx proxy and GitHub Actions. Under development.
-| **[Restaurantto](https://github.com/HenriqueCosta05/Restaurantto-Web)** | Multiplatform point-of-sale system for restaurants. The web client uses Angular, RxJS and Tailwind CSS; the back ends are [Restaurantto-API](https://github.com/HenriqueCosta05/Restaurantto-API) (Kotlin) and [Restaurantto-Server](https://github.com/HenriqueCosta05/Restaurantto-Server) (Java).
+| **[Restaurantto](https://github.com/HenriqueCosta05/Restaurantto-Web)** | Point-of-sale system for restaurants. The web client uses Angular, RxJS and Tailwind CSS and talks to [Restaurantto-Server](https://github.com/HenriqueCosta05/Restaurantto-Server) (Java). [Restaurantto-API](https://github.com/HenriqueCosta05/Restaurantto-API) is a Kotlin back end in development.
 
 
 ---
