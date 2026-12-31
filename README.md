@@ -23,13 +23,6 @@
 
 ---
 
-### Most Used
-Counted from manifests and config files across 34 repositories, forks excluded (December 2026).
-
-| Node.js | TypeScript | ESLint | React | GitHub Actions |
-| :---: | :---: | :---: | :---: | :---: |
-| 24 | 23 | 18 | 12 | 10 |
-
 ### Tech Stack
 
 **Web**
